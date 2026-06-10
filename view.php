@@ -139,6 +139,7 @@ echo "<div id='tincanlaunch_status'></div>";
 
 // New AMD module.
 $courseid = $tincanlaunch->course;
-$PAGE->requires->js_call_amd('mod_tincanlaunch/launch', 'init', [$courseid]);
+$launchsamewindow = (int) get_config('tincanlaunch', 'launchsamewindow');
+$PAGE->requires->js_call_amd('mod_tincanlaunch/launch', 'init', [$courseid, $launchsamewindow]);
 
 echo $OUTPUT->footer();
