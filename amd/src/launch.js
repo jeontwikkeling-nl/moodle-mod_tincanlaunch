@@ -27,6 +27,7 @@ import * as Str from 'core/str';
 let id = '';
 let cid = '';
 let simplifiedlaunch = false;
+let samewindow = false;
 
 let SELECTORS = {
     ATTEMPT_PROGRESS: '#tincanlaunch_attemptprogress',
@@ -45,12 +46,13 @@ let SELECTORS = {
     STATUSPARA: '#tincanlaunch_status_para'
 };
 
-export const init = (courseid) => {
+export const init = (courseid, launchsamewindow) => {
 
     // Retrieve id and n URL parameters
     let urlparams = new URLSearchParams(window.location.search);
     id = urlparams.get('id');
     cid = courseid;
+    samewindow = !!launchsamewindow;
 
     // This is a simplified navigation launch
     if ($(SELECTORS.SIMPLIFIED).length) {
@@ -103,6 +105,12 @@ const keyTest = (keycode, registrationid) => {
 };
 
 const launchExperience = (registrationid) => {
+    // When embedded in an LTI tool, launch in the same window so the content stays within the frame.
+    if (samewindow) {
+        window.location.href = 'launch.php?launchform_registration=' + registrationid + '&id=' + id;
+        return;
+    }
+
     // Add status para.
     let statuspara = $("<p></p>").attr("id", "tincanlaunch_status_para");
 

@@ -105,6 +105,13 @@ if ($ADMIN->fulltree) {
         'http://tincanapi.co.uk/stateapikeys/registrations'
     ));
 
+    $settings->add(new admin_setting_configcheckbox(
+        'tincanlaunch/launchsamewindow',
+        get_string('launchsamewindow', 'tincanlaunch'),
+        get_string('launchsamewindow_desc', 'tincanlaunch'),
+        0
+    ));
+
     $customfieldrecords = $DB->get_records('user_info_field');
     if ($customfieldrecords) {
         $customfields = [];

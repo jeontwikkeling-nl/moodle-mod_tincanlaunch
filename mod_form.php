@@ -24,6 +24,18 @@
  * @copyright  2013 Andrew Downes
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
+defined('MOODLE_INTERNAL') || die();
+
+require_once($CFG->dirroot . '/course/moodleform_mod.php');
+
+/**
+ * The main tincanlaunch configuration form.
+ *
+ * @package mod_tincanlaunch
+ * @copyright  2013 Andrew Downes
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class mod_tincanlaunch_mod_form extends moodleform_mod {
     /**
      * Called to define this moodle form
@@ -207,6 +219,16 @@ class mod_tincanlaunch_mod_form extends moodleform_mod {
         $mform->setDefault('tincanmultipleregs', 1);
         $mform->hideIf('tincanmultipleregs', 'tincansimplelaunchnav', 'checked');
         $mform->addHelpButton('tincanmultipleregs', 'tincanmultipleregs', 'tincanlaunch');
+
+        // Launch window mode (per-activity override of the site default).
+        $launchwindowoptions = [
+            0 => get_string('launchwindow_default', 'tincanlaunch'),
+            1 => get_string('launchwindow_same', 'tincanlaunch'),
+            2 => get_string('launchwindow_new', 'tincanlaunch'),
+        ];
+        $mform->addElement('select', 'launchsamewindow', get_string('launchsamewindow', 'tincanlaunch'), $launchwindowoptions);
+        $mform->setDefault('launchsamewindow', 0);
+        $mform->addHelpButton('launchsamewindow', 'launchsamewindow', 'tincanlaunch');
 
         // Grade settings.
         $this->standard_grading_coursemodule_elements();
