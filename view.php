@@ -139,7 +139,20 @@ echo "<div id='tincanlaunch_status'></div>";
 
 // New AMD module.
 $courseid = $tincanlaunch->course;
-$launchsamewindow = (int) get_config('tincanlaunch', 'launchsamewindow');
+
+// Resolve the effective launch window mode. The per-activity setting can override the site default:
+// 0 = use site default, 1 = force same window, 2 = force new window.
+switch ((int) $tincanlaunch->launchsamewindow) {
+    case 1:
+        $launchsamewindow = 1;
+        break;
+    case 2:
+        $launchsamewindow = 0;
+        break;
+    default:
+        $launchsamewindow = (int) get_config('tincanlaunch', 'launchsamewindow');
+        break;
+}
 $PAGE->requires->js_call_amd('mod_tincanlaunch/launch', 'init', [$courseid, $launchsamewindow]);
 
 echo $OUTPUT->footer();
